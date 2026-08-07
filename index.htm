@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Couple Hub ❤️ | 2-Player Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="light-mode">
+    <div id="app">
+        <!-- TOP NAV -->
+        <nav class="top-nav">
+            <div class="mode-toggle" onclick="toggleSpicy()"><i class="fas fa-moon" id="t-icon"></i></div>
+            <div class="logo">Couple Hub ❤️</div>
+            <div style="width:45px"></div>
+        </nav>
+
+        <!-- MAIN MENU -->
+        <section id="menu" class="screen active">
+            <div class="welcome">
+                <h1 id="m-title">Hello, My Future</h1>
+                <p id="m-sub">2-Player Private Sanctuary</p>
+            </div>
+            <div class="menu-grid">
+                <button onclick="play('normal')" class="btn n-only">❤️ Truth or Dare</button>
+                <button onclick="show('deep')" class="btn n-only">💭 Deep Talks</button>
+                
+                <button onclick="play('spicy')" class="btn s-only spicy-btn">🌶️ Spicy Truth or Dare</button>
+                <button onclick="show('wheel')" class="btn s-only dark-btn">🎡 Spicy Wheel</button>
+
+                <div class="btn-row">
+                    <button onclick="show('wheel')" class="btn sm n-only">🎡 Wheel</button>
+                    <button onclick="show('coin')" class="btn sm">🪙 Coin Flip</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME SCREEN -->
+        <section id="game" class="screen">
+            <div class="turn-indicator" id="turn-banner">
+                HUSBAND'S TURN
+            </div>
+            <div class="game-nav">
+                <button onclick="home()" class="exit-btn"><i class="fas fa-times"></i></button>
+                <span id="game-label">Normal Mode</span>
+                <span id="game-index">#1</span>
+            </div>
+            <div class="card-box">
+                <div id="main-card" class="card">
+                    <div id="c-type">TRUTH</div>
+                    <div id="c-text">Tap next to start...</div>
+                </div>
+            </div>
+            <div class="controls">
+                <button onclick="back()" class="btn-prev">Back</button>
+                <button onclick="next()" class="btn-next">Next Turn</button>
+            </div>
+        </section>
+
+        <!-- WHEEL SCREEN -->
+        <section id="wheel" class="screen">
+            <div class="game-nav"><button onclick="home()" class="exit-btn"><i class="fas fa-times"></i></button><h2>The Wheel</h2><span></span></div>
+            <div class="wheel-area"><div class="pointer">▼</div><div id="wheel-obj" class="wheel-canvas"></div><button class="spin-trigger" onclick="spin()">SPIN</button></div>
+            <div id="wheel-res">?</div>
+        </section>
+
+        <!-- COIN SCREEN -->
+        <section id="coin" class="screen">
+            <div class="game-nav"><button onclick="home()" class="exit-btn"><i class="fas fa-times"></i></button><h2>Coin Flip</h2><span></span></div>
+            <div class="coin-stage"><div id="coin-obj" class="coin-inner"><div class="heads">HUSBAND</div><div class="tails">WIFE</div></div></div>
+            <div id="punish-card" class="punish-box"><strong>Punishment:</strong><p id="punish-text"></p></div>
+            <button class="btn-next full" onclick="flip()">Flip Coin</button>
+        </section>
+
+        <!-- DEEP SCREEN -->
+        <section id="deep" class="screen">
+            <div class="game-nav"><button onclick="home()" class="exit-btn"><i class="fas fa-times"></i></button><h2>Soul Talks</h2><span></span></div>
+            <div class="card-box"><div class="card"><p id="deep-text">Connecting...</p></div></div>
+            <button onclick="nextDeep()" class="btn-next full">Next Question</button>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
